@@ -1,5 +1,6 @@
 {{- /* Atom feed (/atom.xml), same entries as layouts/rss.xml. Added for POSSE Party, which only parses Atom. */ -}}
 {{- $pages := where (where .Site.RegularPages ".Section" "in" (slice "posts" "cyk" "links" "bullets" "pyk")) "Kind" "page" -}}
+{{- $pages = where $pages "Params.exclude_from_feeds" "ne" true -}}
 {{- $limit := .Site.Config.Services.RSS.Limit -}}
 {{- if ge $limit 1 -}}
 {{- $pages = $pages | first $limit -}}

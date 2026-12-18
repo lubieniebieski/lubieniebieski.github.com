@@ -1,5 +1,6 @@
 {{- $posts := (where (where .Site.RegularPages ".Section" "in" (slice "posts" "cyk" "links" "bullets" "pyk")) "Kind" "page")  -}}
 
+{{- $posts = where $posts "Params.exclude_from_feeds" "ne" true -}}
 {{- $limit := .Site.Config.Services.RSS.Limit -}}
 {{- if ge $limit 1 -}}
 	{{- $posts = $posts | first $limit -}}
