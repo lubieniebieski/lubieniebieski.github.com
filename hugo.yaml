@@ -51,6 +51,10 @@ languages:
           name: about
           pageRef: /about
           weight: 40
+        - identifier: search
+          name: search
+          pageRef: /search
+          weight: 50
 
 mediaTypes:
   application/atom+xml:

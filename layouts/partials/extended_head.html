@@ -18,3 +18,9 @@
 <link rel="pingback" href="https://webmention.io/lubieniebieski.pl/xmlrpc" />
 {{ $webmentionCss := resources.Get "css/webmention.css" | minify }}
 <link href="{{ $webmentionCss.RelPermalink }}" rel="stylesheet" />
+{{ if eq .Layout "search" }}
+  <link href="{{ "pagefind/pagefind-component-ui.css" | relURL }}" rel="stylesheet" />
+  {{ $searchCss := resources.Get "css/search.css" | minify }}
+  <link href="{{ $searchCss.RelPermalink }}" rel="stylesheet" />
+  <script src="{{ "pagefind/pagefind-component-ui.js" | relURL }}" type="module"></script>
+{{ end }}

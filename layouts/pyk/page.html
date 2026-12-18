@@ -1,5 +1,7 @@
 {{ define "main" }}
-  {{ partial "note.html" . }}
+  <div data-pagefind-body data-pagefind-meta="title[data-search-title]" data-search-title="Pyk · {{ .Date.Format "2006-01-02 15:04" }}">
+    {{ partial "note.html" . }}
+  </div>
   <nav class="note-navigation" aria-label="Pyk">
     <a href="{{ .CurrentSection.RelPermalink }}">← Pyk timeline</a>
   </nav>

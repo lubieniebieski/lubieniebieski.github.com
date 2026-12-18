@@ -1,5 +1,6 @@
 # Generated files by hugo
 /public/
+/node_modules/
 /resources/_gen/
 /assets/jsconfig.json
 /_site/

@@ -1,6 +1,7 @@
-.PHONY: default fix_links lint_markdown server clean pyk
+.PHONY: default fix_links lint_markdown server build preview_search clean pyk
 
 CONTENT_PATH := content
+PAGEFIND := ./node_modules/.bin/pagefind
 
 default: fix_links lint_markdown
 
@@ -12,6 +13,16 @@ lint_markdown:
 
 server:
 	hugo server --disableFastRender
+
+build:
+	hugo
+	$(PAGEFIND) --site public
+
+# Open http://localhost:1414/search/. Restart after changing content to rebuild the index.
+preview_search:
+	npm ci
+	hugo --baseURL http://localhost:1414/
+	$(PAGEFIND) --site public --serve
 
 clean:
 	rm -rf $(TMPDIR)/hugo_cache/*

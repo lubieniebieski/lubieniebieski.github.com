@@ -1,0 +1,10 @@
+{{ define "main" }}
+  <article class="post" id="search">
+    <h1 class="post-title">{{ .Title }}</h1>
+    <pagefind-config bundle-path="{{ "pagefind/" | relURL }}"></pagefind-config>
+    <pagefind-input placeholder="Search posts and notes"></pagefind-input>
+    <pagefind-summary></pagefind-summary>
+    <pagefind-results hide-sub-results></pagefind-results>
+    <noscript><p>Search needs JavaScript to run.</p></noscript>
+  </article>
+{{ end }}

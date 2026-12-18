@@ -1,0 +1,46 @@
+#search {
+  --pf-text: var(--foreground);
+  --pf-text-secondary: color-mix(in srgb, var(--foreground) 80%, var(--background));
+  --pf-text-muted: var(--pf-text-secondary);
+  --pf-background: var(--background);
+  --search-divider: color-mix(in srgb, var(--foreground) 16%, transparent);
+  --pf-border: color-mix(in srgb, var(--foreground) 32%, transparent);
+  --pf-border-focus: var(--accent);
+  --pf-outline-focus: var(--accent);
+  --pf-hover: color-mix(in srgb, var(--accent) 10%, var(--background));
+  --pf-mark: var(--accent);
+  --pf-font: monospace;
+  --pf-border-radius: 0;
+  --pf-input-height: 44px;
+  --pf-outline-width: 1px;
+  --pf-result-title-font-size: 16px;
+  --pf-result-excerpt-font-size: 14px;
+}
+
+#search pagefind-summary {
+  margin-block: 0.75rem 0.35rem;
+}
+
+#search pagefind-results {
+  --pf-border: transparent;
+  --pf-border-focus: transparent;
+  --pf-shadow-sm: none;
+  --pf-results-gap: 0;
+}
+
+/* Pagefind's component stylesheet deliberately uses high-specificity selectors. */
+#search .pf-result + .pf-result {
+  border-block-start: 1px solid var(--search-divider) !important;
+}
+
+#search .pf-result::before {
+  content: none;
+}
+
+#search .pf-result-card {
+  padding: 0.8rem 0 !important;
+}
+
+#search .pf-result-excerpt {
+  white-space: normal !important;
+}
